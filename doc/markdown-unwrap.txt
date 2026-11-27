@@ -6,14 +6,12 @@ License:     BSD-2-clause
 INTRODUCTION                                    *markdown-unwrap*
 
 Unwrap manual soft wraps in Markdown prose. The buffer is filtered through
-unwrap-markdown-prose-rs (https://crates.io/crates/markdown-prose-hooks).
-Fences, tables, lists, front matter and other structural lines are left
-alone.
+unwrap-markdown-prose-rs (https://crates.io/crates/markdown-prose-hooks). It
+leaves fences, tables, lists, front matter and other structural lines alone.
 
-The tool writes "-: removed N manual line break(s)" to stderr when text
-changes. That note is not inserted into the buffer. A non-zero exit is
-shown as an error and the text is put back. Any other stderr on success,
-such as an unclosed unwrap-ignore-start warning, is shown as a warning.
+It shows a non-zero exit as an error and puts the text back. Any other stderr
+on success, such as an unclosed unwrap-ignore-start warning, appears as a
+warning.
 
 REQUIREMENTS                                    *markdown-unwrap-requirements*
 
@@ -30,13 +28,13 @@ COMMANDS                                        *markdown-unwrap-commands*
 
                                                 *MarkdownUnwrap()*
 :call MarkdownUnwrap()  Same as |:MarkdownUnwrap| on the whole buffer.
-                        The parentheses are required.
+                        Don't forget the parentheses.
 :call markdown_unwrap#unwrap({line1}, {line2})
                         Unwrap an explicit range.
 
 MAPPINGS                                        *markdown-unwrap-mappings*
 
-No keys are mapped by default.
+The extension maps no keys by default.
 
 <Plug>(markdown-unwrap)                         *<Plug>(markdown-unwrap)*
                         Normal mode: whole buffer. Visual mode: the selection.

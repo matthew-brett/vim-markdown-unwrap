@@ -1,7 +1,8 @@
 " Filter a range through unwrap-markdown-prose-rs.
 " Maintainer: Matthew Brett <matthew.brett@gmail.com>
 
-" Success report the tool writes to stderr. It must not enter the buffer.
+" On success the tool report its writes to stderr. It must not enter the
+" buffer.
 let s:noise = '^-: removed \d\+ manual line break(s)$'
 
 " Unwrap buffer lines [line1, line2] inclusive.
@@ -15,6 +16,7 @@ function! markdown_unwrap#unwrap(line1, line2) abort
   let l:saved = getline(a:line1, a:line2)
   let l:tick = b:changedtick
   let l:errfile = tempname()
+  " Run the unwrap command.
   let l:ran = s:filter(a:line1, a:line2, l:exe, l:errfile)
   let l:stderr = filereadable(l:errfile) ? readfile(l:errfile) : []
   call delete(l:errfile)

@@ -2,7 +2,14 @@
 
 Unwrap hard-wrapped Markdown prose in a Vim buffer.
 
-The lines go through [`unwrap-markdown-prose-rs`](https://crates.io/crates/markdown-prose-hooks), which joins soft wraps and leaves fences, tables, lists, front matter and other structural lines alone. Its "-: removed N manual line break(s)" note is not written into the buffer. A real failure is shown, and the text is put back.
+The lines go through
+[`unwrap-markdown-prose-rs`](https://crates.io/crates/markdown-prose-hooks),
+which joins soft wraps and leaves fences, tables, lists, front matter and other
+structural lines alone. Its "-: removed N manual line break(s)" note is not
+written into the buffer. A real failure is shown, and the text is put back.
+
+Written by Grok 4.7 through OpenCode.  Reviewed for copyright, and edited by
+Matthew Brett.
 
 ## Requirements
 
